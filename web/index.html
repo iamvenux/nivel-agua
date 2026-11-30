@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Nível da Caixa d'Água</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="topo">
+    <div>
+      <h1>Caixa d'Água</h1>
+      <p class="subtitulo">Monitoramento do nível em tempo real</p>
+    </div>
+    <div class="conexao" id="conexao">
+      <span class="ponto"></span>
+      <span id="conexao-texto">Conectando...</span>
+    </div>
+  </header>
+
+  <div class="alerta oculto" id="alerta" role="alert">
+    <strong id="alerta-titulo"></strong>
+    <span id="alerta-texto"></span>
+  </div>
+
+  <main class="grade">
+    <section class="cartao cartao-tanque">
+      <h2>Nível atual</h2>
+      <div class="tanque">
+        <div class="agua" id="agua">
+          <div class="onda"></div>
+        </div>
+        <div class="marca" style="bottom: 90%"><span>90%</span></div>
+        <div class="marca" style="bottom: 20%"><span>20%</span></div>
+        <div class="porcentagem" id="porcentagem">--%</div>
+      </div>
+    </section>
+
+    <section class="indicadores">
+      <div class="cartao indicador">
+        <span class="rotulo">Situação</span>
+        <span class="selo" id="status">--</span>
+      </div>
+      <div class="cartao indicador">
+        <span class="rotulo">Distância do sensor</span>
+        <span class="valor" id="distancia">--</span>
+      </div>
+      <div class="cartao indicador">
+        <span class="rotulo">Última medição</span>
+        <span class="valor" id="horario">--</span>
+      </div>
+    </section>
+
+    <section class="cartao cartao-grafico">
+      <div class="cabecalho-cartao">
+        <h2>Histórico</h2>
+        <span class="legenda">Últimas 50 medições</span>
+      </div>
+      <svg id="grafico" viewBox="0 0 600 260" role="img" aria-label="Gráfico do nível da água ao longo do tempo"></svg>
+    </section>
+
+    <section class="cartao cartao-tabela">
+      <h2>Últimas medições</h2>
+      <div class="tabela-rolagem">
+        <table>
+          <thead>
+            <tr>
+              <th>Horário</th>
+              <th>Nível</th>
+              <th>Distância</th>
+              <th>Situação</th>
+            </tr>
+          </thead>
+          <tbody id="tabela">
+            <tr><td colspan="4" class="vazio">Aguardando medições...</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <script src="js/painel.js"></script>
+</body>
+</html>
